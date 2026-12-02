@@ -51,19 +51,6 @@ jobs:
           bun install --frozen-lockfile
           bun run build
 
-      - name: Forward removed posts
-        run: |
-          set -euo pipefail
-          f="$GITHUB_WORKSPACE/posts/redirects.txt"
-          [ -f "$f" ] || exit 0
-          grep -v '^#' "$f" | while read -r slug to; do
-            [ -n "$slug" ] || continue
-            d="engine/dist/$slug"
-            [ -e "$d/index.html" ] && continue
-            mkdir -p "$d"
-            printf '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="%s"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=%s"><script>location.replace("%s")</script></head><body><p><a href="%s">This post moved.</a></p></body></html>\n' "$to" "$to" "$to" "$to" > "$d/index.html"
-          done
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
