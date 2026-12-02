@@ -51,6 +51,12 @@ jobs:
           bun install --frozen-lockfile
           bun run build
 
+      - name: Hide the text selection highlight, like the other studio sites
+        run: |
+          for f in $(find engine/dist -name '*.css'); do
+            echo '::selection{background:transparent}html{-webkit-tap-highlight-color:transparent}' >> "$f"
+          done
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
