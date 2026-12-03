@@ -51,6 +51,18 @@ jobs:
           bun install --frozen-lockfile
           bun run build
 
+      - name: Checkout this repo (shared section-links script)
+        uses: actions/checkout@v4
+        with:
+          path: self
+
+      - name: Section links on every page, like the other studio sites
+        run: |
+          cp self/anchors.js engine/dist/assets/anchors.js
+          for f in $(find engine/dist -name '*.html'); do
+            sed -i 's#</body>#<script src="/assets/anchors.js" defer data-autoid=".post-content h2, .post-content h3, .pinned-content h2, .pinned-content h3"></script></body>#' "$f"
+          done
+
       - name: Hide the text selection highlight, like the other studio sites
         run: |
           for f in $(find engine/dist -name '*.css'); do
