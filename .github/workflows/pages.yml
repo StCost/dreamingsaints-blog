@@ -34,40 +34,65 @@ jobs:
           ref: main
           path: posts
 
+      - name: Checkout this repo (the site theme)
+        uses: actions/checkout@v4
+        with:
+          path: self
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Install and build
+      - name: Install
+        working-directory: engine
+        run: bun install --frozen-lockfile
+
+      # Dead post images: checked once a week, kept in the Actions cache; the 15-minute builds only read it.
+      - name: Week
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the image check
+        id: imgcheck
+        uses: actions/cache/restore@v4
+        with:
+          path: image-check.json
+          key: image-check-${{ steps.week.outputs.week }}
+          restore-keys: image-check-
+
+      - name: Check the post images (weekly)
+        if: steps.imgcheck.outputs.cache-hit != 'true'
+        continue-on-error: true
+        working-directory: engine
+        env:
+          IMAGE_CHECK_CACHE: ${{ github.workspace }}/image-check.json
+        run: |
+          export POSTS_DIR="$GITHUB_WORKSPACE/posts"
+          bun scripts/check-images.mjs || echo "::warning::image check failed"
+          # always save something for this week, so a failing check is not retried on every 15-minute build
+          [ -f "$IMAGE_CHECK_CACHE" ] || echo '{"version":1,"images":{}}' > "$IMAGE_CHECK_CACHE"
+
+      - name: Save the image check
+        if: steps.imgcheck.outputs.cache-hit != 'true' && hashFiles('image-check.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: image-check.json
+          key: image-check-${{ steps.week.outputs.week }}
+
+      - name: Build
         working-directory: engine
         env:
           SITE_URL: https://blog.dreamingsaints.com
           BASE_PATH: /
           SITE_TAGLINE: developing video games for fun
           GITHUB_EDIT_REPO: DreamingSaints/blog
+          THEME_DIR: ${{ github.workspace }}/self/theme
+          IMAGE_CHECK_CACHE: ${{ github.workspace }}/image-check.json
           GOOGLE_SITE_VERIFICATION: 7JopGsGbNueXoc9ZJlGRP219qtxwHVTk11TysHWcQgY
         run: |
           set -euo pipefail
           export POSTS_DIR="$GITHUB_WORKSPACE/posts"
-          bun install --frozen-lockfile
           bun run build
-
-      - name: Checkout this repo (shared section-links script)
-        uses: actions/checkout@v4
-        with:
-          path: self
-
-      - name: Section links on every page, like the other studio sites
-        run: |
-          cp self/anchors.js engine/dist/assets/anchors.js
-          for f in $(find engine/dist -name '*.html'); do
-            sed -i 's#</body>#<script src="/assets/anchors.js" defer data-autoid=".post-content h2, .post-content h3, .pinned-content h2, .pinned-content h3"></script></body>#' "$f"
-          done
-
-      - name: Hide the text selection highlight, like the other studio sites
-        run: |
-          for f in $(find engine/dist -name '*.css'); do
-            echo '::selection{background:transparent}html{-webkit-tap-highlight-color:transparent}' >> "$f"
-          done
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -1,0 +1,163 @@
+/* Dreaming Saints blog theme: the look of dreamingsaints.com (night sky, gold, Cormorant + Sora).
+   Loaded after the engine's own styles; the engine reads it from THEME_DIR (see the workflow). */
+
+/* self-hosted fonts, Latin subset (Cyrillic and others fall back to system fonts) */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500 600; font-display: swap;
+  src: url("fonts/cormorant.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-italic.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url("fonts/sora.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+/* system fonts resized to the web fonts' metrics, so the text barely moves when the web fonts arrive
+   (Latin only, like the web fonts: other scripts keep their own system fonts at normal size) */
+@font-face { font-family: "Sora fallback"; font-weight: 300 400; src: local("Arial"), local("ArialMT"), local("Helvetica Neue"), local("Helvetica"), local("Roboto");
+  size-adjust: 112.31%; ascent-override: 86.37%; descent-override: 25.82%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+@font-face { font-family: "Sora fallback"; font-weight: 500 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("Helvetica Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 112.31%; ascent-override: 86.37%; descent-override: 25.82%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+@font-face { font-family: "Cormorant fallback"; font-weight: 300 500; src: local("Georgia");
+  size-adjust: 89.21%; ascent-override: 103.57%; descent-override: 32.17%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+@font-face { font-family: "Cormorant fallback"; font-weight: 600 700; src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 89.21%; ascent-override: 103.57%; descent-override: 32.17%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+@font-face { font-family: "Cormorant fallback"; font-style: italic; font-weight: 300 700; src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 89.21%; ascent-override: 103.57%; descent-override: 32.17%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2122, U+2190-2193; }
+
+:root {
+  --void: #030718;
+  --gold: #f4d58d;
+  --gold-deep: #c9973f;
+  --teal: #7fe0d6;
+  --line: rgba(244, 213, 141, .28);
+  --display: "Cormorant Garamond", "Cormorant fallback", Georgia, serif;
+  --body: "Sora", "Sora fallback", system-ui, sans-serif;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11.4'%3E%3Cpolygon points='6,0 7.35,4.14 11.71,4.15 8.19,6.71 9.53,10.85 6,8.3 2.47,10.85 3.81,6.71 0.29,4.15 4.65,4.14'/%3E%3C/svg%3E");
+
+  --color-primary: #f4d58d;
+  --color-primary-hover: #fff4d6;
+  --color-primary-glow: rgba(244, 213, 141, .25);
+  --color-bg-primary: #030718;
+  --color-bg-secondary: rgba(8, 13, 38, .86);
+  --color-bg-code: #0b1230;
+  --color-text-primary: #d6dcf6;
+  --color-text-muted: #aab3d8;
+  --color-text-bright: #eef1ff;
+  --color-text-code: #eef1ff;
+  --color-border: rgba(244, 213, 141, .28);
+  --page-pad-x: 16px;
+}
+
+/* the night sky from the home page, fixed behind everything */
+html { background: var(--void); }
+body { background: transparent; }
+html, body { font: 300 16px/1.65 var(--body); color: var(--color-text-primary); scrollbar-color: var(--gold-deep) var(--void); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 7, 24, .35) 0, rgba(3, 7, 24, .55) 45%, rgba(3, 7, 24, .88) 100%), url("sky.jpg") center top / cover no-repeat;
+  background-image: linear-gradient(180deg, rgba(3, 7, 24, .35) 0, rgba(3, 7, 24, .55) 45%, rgba(3, 7, 24, .88) 100%),
+    image-set(url("sky.avif") type("image/avif"), url("sky.webp") type("image/webp"), url("sky.jpg") type("image/jpeg"));
+}
+/* phones and other touch screens: the sky at the top of the page, scrolling away (no fixed layer) */
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  body { position: relative; }
+  body::before {
+    position: absolute; inset: 0 0 auto; height: min(100vh, 900px);
+    background-image: linear-gradient(180deg, rgba(3, 7, 24, .3) 0, rgba(3, 7, 24, .55) 55%, var(--void) 100%), url("sky.jpg");
+    background-image: linear-gradient(180deg, rgba(3, 7, 24, .3) 0, rgba(3, 7, 24, .55) 55%, var(--void) 100%),
+      image-set(url("sky.avif") type("image/avif"), url("sky.webp") type("image/webp"), url("sky.jpg") type("image/jpeg"));
+  }
+}
+/* narrow screens: a small portrait crop of the sky */
+@media (max-width: 700px) {
+  body::before {
+    background-image: linear-gradient(180deg, rgba(3, 7, 24, .3) 0, rgba(3, 7, 24, .55) 55%, var(--void) 100%), url("sky-phone.jpg");
+    background-image: linear-gradient(180deg, rgba(3, 7, 24, .3) 0, rgba(3, 7, 24, .55) 55%, var(--void) 100%),
+      image-set(url("sky-phone.avif") type("image/avif"), url("sky-phone.webp") type("image/webp"), url("sky-phone.jpg") type("image/jpeg"));
+  }
+}
+::-webkit-scrollbar { width: 10px; background: var(--void); }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--gold-deep); border: 2px solid var(--void); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+::selection { background: transparent; }
+html { -webkit-tap-highlight-color: transparent; }
+a:hover { text-decoration: none; }
+
+.star { display: inline-block; width: .95em; height: .9em; vertical-align: -.08em; background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
+
+/* header: the home page's kicker and title, smaller */
+.container { max-width: 860px; }
+header.site-header { position: relative; margin-bottom: 2.6rem; padding-top: 2.4rem; }
+.ds-home { position: absolute; left: 0; top: 0; font: 600 11px var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.ds-home:hover { color: #fff; }
+.ds-kicker { margin: 0 0 10px; color: var(--gold); font-size: 12px; letter-spacing: .4em; text-transform: uppercase; }
+.ds-kicker .star { margin: 0 .7em; }
+.site-title { margin: 0 0 .4rem; font: 500 clamp(48px, 9vw, 92px)/.95 var(--display); letter-spacing: .02em; color: var(--gold); text-shadow: 0 0 24px rgba(2, 5, 18, .9); }
+.site-title em { font-style: italic; color: #fff4d6; }
+.site-title a:hover { color: inherit; }
+.site-tagline { color: #d6dcf6; font-size: 15px; text-shadow: 0 1px 10px rgba(2, 5, 18, .95); }
+/* post pages (the header is followed by the post's top bar): a smaller header */
+header.site-header:has(+ .post-topbar) { margin-bottom: 1.6rem; }
+header.site-header:has(+ .post-topbar) .site-title { font-size: clamp(38px, 6vw, 56px); }
+header.site-header:has(+ .post-topbar) :is(.ds-kicker, .site-tagline) { display: none; }
+
+/* cards: the home page's panels */
+.card, .post-content { border-radius: 3px; border-color: var(--line); background: var(--color-bg-secondary); }
+.post-item { transition: transform .3s, border-color .3s; }
+/* cards further down are laid out only when scrolled near (a lighter first load on slow phones) */
+.post-item ~ .post-item ~ .post-item { content-visibility: auto; contain-intrinsic-block-size: auto 560px; }
+.post-item:hover { transform: translateY(-3px); border-color: var(--gold); }
+.post-item-pinned:hover { transform: none; }
+.post-item h2 { font: 600 28px/1.15 var(--display); color: var(--color-text-bright); letter-spacing: .01em; }
+.post-item:hover h2 { color: var(--gold); }
+.post-item .excerpt { font-size: 14.5px; }
+.post-media img, .post-media iframe, .post-video { border-radius: 2px; }
+
+/* posts */
+.post-page-title { font: 600 clamp(30px, 4.4vw, 44px)/1.1 var(--display); color: var(--gold); letter-spacing: .01em; }
+.post-content :is(h2, h3, h4) { font-family: var(--display); font-weight: 600; color: var(--gold); letter-spacing: .01em; line-height: 1.2; }
+.post-content h2 { font-size: 30px; }
+.post-content h3 { font-size: 24px; }
+.pinned-content :is(h2, h3) { font-family: var(--display); font-weight: 600; color: var(--gold); }
+.post-content strong, .post-content b { font-weight: 600; color: var(--color-text-bright); }
+.post-content code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; }
+.post-content pre { background: rgba(3, 7, 24, .9); border-color: var(--line); border-radius: 3px; }
+.post-content hr { background: var(--line); opacity: 1; }
+.post-content blockquote { border-left: 2px solid var(--gold); padding-left: 1rem; color: var(--color-text-muted); }
+.post-content img { border-radius: 2px; }
+.back-link { font: 600 12px var(--body); letter-spacing: .16em; text-transform: uppercase; }
+
+/* pagination and the bottom bar */
+.pagination a, .pagination strong[aria-current="page"] { border-radius: 3px; }
+.pagination strong[aria-current="page"] { border-color: var(--gold); }
+.bottom-bar { border-top-color: var(--line); flex-wrap: wrap; justify-content: center; }
+.new-post-button { border-radius: 3px; background: rgba(3, 7, 24, .7); }
+
+/* footer: the home page's links and starred line */
+.site-footer.ds-foot { opacity: 1; text-align: center; flex: 1 1 100%; }
+.ds-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 18px; }
+.ds-socials a { padding: 7px 15px; border-radius: 3px; border: 1px solid var(--line); background: var(--color-bg-secondary); font-size: 13px; color: var(--color-text-bright); }
+.ds-socials a:hover { border-color: var(--gold); color: var(--gold); }
+.ds-foot .footer-text { color: #d8dcf2; letter-spacing: .3em; text-transform: uppercase; font-size: 11px; }
+.ds-foot .footer-text .star { color: var(--gold); margin: 0 .6em; }
+.new-post-button { opacity: .55; }
+.new-post-button:hover { opacity: 1; }
+
+/* cursors: gold star, a sparkle on anything clickable (mouse only), as on the home page */
+@media (pointer: fine) {
+  html { cursor: url("star.svg") 14 14, auto; }
+  a, button, summary, label, select, [role="button"], .post-item, .post-item h2 { cursor: url("sparkle.svg") 14 14, pointer !important; }
+  input, textarea { cursor: text; }
+}
+
+@media (max-width: 620px) {
+  .ds-kicker { letter-spacing: .25em; font-size: 11px; }
+  .post-item h2 { font-size: 24px; }
+  .post-content h2 { font-size: 26px; }
+}
+/* no card lift on touch screens (a tap would leave it raised) or with reduced motion */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .post-item, .post-item:hover { transition: none; transform: none; } }
+
+.post-content .broken-image, .pinned-content .broken-image { color: var(--color-text-muted); font-size: .9em; }
