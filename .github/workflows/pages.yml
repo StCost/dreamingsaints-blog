@@ -1,11 +1,10 @@
+# Builds https://blog.dreamingsaints.com on every push to main: posts in posts/, site look in theme/, StCost/blog engine.
 name: pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "*/15 * * * *"
 
 permissions:
   contents: read
@@ -27,14 +26,7 @@ jobs:
           ref: main
           path: engine
 
-      - name: Checkout posts
-        uses: actions/checkout@v4
-        with:
-          repository: DreamingSaints/blog
-          ref: main
-          path: posts
-
-      - name: Checkout this repo (the site theme)
+      - name: Checkout this repo (posts and theme)
         uses: actions/checkout@v4
         with:
           path: self
@@ -46,7 +38,7 @@ jobs:
         working-directory: engine
         run: bun install --frozen-lockfile
 
-      # Dead post images: checked once a week, kept in the Actions cache; the 15-minute builds only read it.
+      # Dead post images: checked once a week, kept in the Actions cache; other builds only read it.
       - name: Week
         id: week
         run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
@@ -66,9 +58,9 @@ jobs:
         env:
           IMAGE_CHECK_CACHE: ${{ github.workspace }}/image-check.json
         run: |
-          export POSTS_DIR="$GITHUB_WORKSPACE/posts"
+          export POSTS_DIR="$GITHUB_WORKSPACE/self/posts"
           bun scripts/check-images.mjs || echo "::warning::image check failed"
-          # always save something for this week, so a failing check is not retried on every 15-minute build
+          # always save something for this week, so a failing check is not retried on every build
           [ -f "$IMAGE_CHECK_CACHE" ] || echo '{"version":1,"images":{}}' > "$IMAGE_CHECK_CACHE"
 
       - name: Save the image check
@@ -85,13 +77,14 @@ jobs:
           SITE_URL: https://blog.dreamingsaints.com
           BASE_PATH: /
           SITE_TAGLINE: developing video games for fun
-          GITHUB_EDIT_REPO: DreamingSaints/blog
+          GITHUB_EDIT_REPO: StCost/dreamingsaints-blog
+          GITHUB_POSTS_PATH: posts
           THEME_DIR: ${{ github.workspace }}/self/theme
           IMAGE_CHECK_CACHE: ${{ github.workspace }}/image-check.json
           GOOGLE_SITE_VERIFICATION: 7JopGsGbNueXoc9ZJlGRP219qtxwHVTk11TysHWcQgY
         run: |
           set -euo pipefail
-          export POSTS_DIR="$GITHUB_WORKSPACE/posts"
+          export POSTS_DIR="$GITHUB_WORKSPACE/self/posts"
           bun run build
 
       - name: Setup Pages
