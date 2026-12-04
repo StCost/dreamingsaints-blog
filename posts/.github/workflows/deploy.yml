@@ -1,0 +1,42 @@
+# The blog now lives at https://blog.dreamingsaints.com (built from these posts by StCost/dreamingsaints-blog).
+# This repo's own GitHub Pages site (dreamingsaints.github.io/blog/) only sends old links there,
+# keeping the rest of the path: /blog/<page> -> https://blog.dreamingsaints.com/<page>
+
+name: Redirect old Pages links
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Build the redirect pages
+        run: |
+          mkdir -p site
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>Dreaming Saints blog</title>
+          <link rel="canonical" href="https://blog.dreamingsaints.com/">
+          <script>location.replace("https://blog.dreamingsaints.com" + location.pathname.replace(/^\/blog(?=\/|$)/, "") + location.search + location.hash);</script>
+          <noscript><meta http-equiv="refresh" content="0; url=https://blog.dreamingsaints.com/"></noscript>
+          </head><body><p>The blog has moved to <a href="https://blog.dreamingsaints.com/">blog.dreamingsaints.com</a>.</p></body></html>
+          EOF
+          cp site/index.html site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
