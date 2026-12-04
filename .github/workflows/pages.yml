@@ -79,6 +79,7 @@ jobs:
           SITE_TAGLINE: developing video games for fun
           GITHUB_EDIT_REPO: StCost/dreamingsaints-blog
           GITHUB_POSTS_PATH: posts
+          SITE_OG_IMAGE: https://blog.dreamingsaints.com/assets/theme/og.png
           THEME_DIR: ${{ github.workspace }}/self/theme
           IMAGE_CHECK_CACHE: ${{ github.workspace }}/image-check.json
           GOOGLE_SITE_VERIFICATION: 7JopGsGbNueXoc9ZJlGRP219qtxwHVTk11TysHWcQgY
