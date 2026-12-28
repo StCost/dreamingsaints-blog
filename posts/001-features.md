@@ -1,7 +1,6 @@
 # Implemented COLLAPSE MACHINE Game Features
 
-Outdated: see changelog instead: [https://stcost.github.io/SolidOS/?window=changelog-content
-](https://stcost.github.io/SolidOS/?window=changelog-content)
+This version of COLLAPSE MACHINE is old and no longer updated. We are making a new game from scratch: [see pictures](https://blog.dreamingsaints.com/139-collapse-machine-sneak-peek/).
 
 ### Major Features
 
